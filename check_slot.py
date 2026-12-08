@@ -179,6 +179,9 @@ def main():
                 logging.error("Failed to send Telegram notification.")
         else:
             logging.warning("Telegram secrets not configured. Notification skipped.")
+
+        # Exit non-zero so the GitHub Actions run is flagged red when a slot is found
+        sys.exit(1)
     else:
         logging.info("Result: 0 slots currently available across the next 30 days.")
         if notify_on_empty and tg_token and tg_chat:
