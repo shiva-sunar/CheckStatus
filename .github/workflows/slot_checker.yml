@@ -24,7 +24,7 @@ jobs:
 
       - name: Run Slot Check
         env:
-          EDL_UUID: ${{ secrets.EDL_UUID || '92a75ad3-4a1a-4ae3-8f10-5435eac485e4' }}
+          EDL_UUID: ${{ secrets.EDL_UUID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TEST_TYPE: 'TRIAL'
