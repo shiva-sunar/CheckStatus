@@ -28,7 +28,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TEST_TYPE: 'TRIAL'
-          DAYS_AHEAD: '30'
+          DAYS_AHEAD: '60'
           NOTIFY_ON_EMPTY: ${{ vars.NOTIFY_ON_EMPTY || 'false' }}
         run: |
           python check_slot.py
