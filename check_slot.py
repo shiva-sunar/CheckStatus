@@ -132,7 +132,7 @@ def main():
     tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     test_type = os.environ.get("TEST_TYPE", "TRIAL").strip().upper()
-    days_ahead = int(os.environ.get("DAYS_AHEAD", "30"))
+    days_ahead = int(os.environ.get("DAYS_AHEAD"))
     notify_on_empty = os.environ.get("NOTIFY_ON_EMPTY", "false").strip().lower() in ("true", "1", "yes")
 
     logging.info(f"Checking slots for UUID: {initial_uuid} | Type: {test_type} | Scanning: {days_ahead} days")
@@ -183,9 +183,9 @@ def main():
         # Exit non-zero so the GitHub Actions run is flagged red when a slot is found
         sys.exit(1)
     else:
-        logging.info("Result: 0 slots currently available across the next 30 days.")
+        logging.info(f"Result: 0 slots currently available across the next {days_ahead} days.")
         if notify_on_empty and tg_token and tg_chat:
-            sent = send_telegram_alert(tg_token, tg_chat, "✅ No slots available in the next 30 days. Keep checking!")
+            sent = send_telegram_alert(tg_token, tg_chat, f"✅ No slots available in the next {days_ahead} days. Keep checking!")
             if sent:
                 logging.info("Status heartbeat notification sent to Telegram.")
             else:
