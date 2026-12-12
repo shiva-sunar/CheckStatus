@@ -128,11 +128,11 @@ def send_telegram_alert(bot_token: str, chat_id: str, message: str) -> bool:
 
 
 def main():
-    initial_uuid = os.environ.get("EDL_UUID", "92a75ad3-4a1a-4ae3-8f10-5435eac485e4").strip()
+    initial_uuid = os.environ.get("EDL_UUID", "").strip()
     tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     tg_chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     test_type = os.environ.get("TEST_TYPE", "TRIAL").strip().upper()
-    days_ahead = int(os.environ.get("DAYS_AHEAD"))
+    days_ahead = int(os.environ.get("DAYS_AHEAD", 30))
     notify_on_empty = os.environ.get("NOTIFY_ON_EMPTY", "false").strip().lower() in ("true", "1", "yes")
 
     logging.info(f"Checking slots for UUID: {initial_uuid} | Type: {test_type} | Scanning: {days_ahead} days")
